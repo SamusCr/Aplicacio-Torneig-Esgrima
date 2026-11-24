@@ -25,6 +25,8 @@ var grupo_Finales: Array[Participant] =[]
 var titulo: String = "Falta nombre"
 @export var num_jueces= 4
 
+var escoles: Array[String]= ["Barcelona", "Villanova", "Girona", "Maresme"]
+
 var scena_menu_prin : PackedScene = preload("res://Scenes/menu_inicial.tscn")
 var escenea_aplicacion: PackedScene = preload("res://Scenes/pantalla_inicial_torneig.tscn")
 

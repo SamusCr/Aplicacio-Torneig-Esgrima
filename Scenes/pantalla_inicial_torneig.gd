@@ -82,21 +82,37 @@ func nuevo_participante(Nombre : String):
 func crear_grupo():
 	var numero_grupo = 1
 	var grupo_participantes =global.grupo_Participantes
+	
 	var grupo_final:Array[Participant] =[]
-	for n in grupo_participantes.size():
-		if numero_grupo > global.get_jueces():
-			numero_grupo = 1
-		var participante_nuevo = grupo_participantes.pick_random() as Participant
-		if participante_nuevo.es_juez ==false:
+	var grupo_descarte:Array[Participant] =[]
+	#loop per cada escola
+	for escola in global.escoles:
+		#per cada participant farem les següents comprovacions:
+		for n in grupo_participantes.size():
+			#numero grup el posem a 1 si ja superem els jutges que seran el numero de grups
+			if numero_grupo > global.get_jueces():
+				numero_grupo = 1
+			#elegir un participant aleatorioament
+			var participante_nuevo = grupo_participantes.pick_random() as Participant
+			#soles actuarem en els pàrticipants l'escola que estem en el loop, 
+			#en cas que no passarem el participant al descarte
+			if participante_nuevo.escola == escola:
+				#si no es judge li donarem grup
+				if participante_nuevo.es_juez ==false:
+					#grupo_participantes.erase(participante_nuevo)
+					participante_nuevo.grupo = numero_grupo 
+					grupo_final.append(participante_nuevo)
+					numero_grupo = numero_grupo+1
+				else:
+					grupo_final.append(participante_nuevo)
+			else:
+				grupo_descarte.append(participante_nuevo)
+					
 			grupo_participantes.erase(participante_nuevo)
-			participante_nuevo.grupo = numero_grupo 
-			grupo_final.append(participante_nuevo)
-			numero_grupo = numero_grupo+1
-		else:
-			grupo_final.append(participante_nuevo)
-			
-		grupo_participantes.erase(participante_nuevo)
-	global.grupo_Participantes = grupo_final 
+		
+		grupo_participantes = grupo_descarte.duplicate()
+		grupo_descarte.clear()
+	global.grupo_Participantes = grupo_final
 
 
 
