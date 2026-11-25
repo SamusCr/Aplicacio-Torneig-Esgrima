@@ -2,10 +2,16 @@ extends Node
 class_name Grupo
 
 var juez : String = ""
-
+@export var Option_escoles:OptionButton
 func nombre_Juez(Nombre : String):
 	juez = Nombre
 	$Juez.text = Nombre
+func _init():
+	for escoles in global.escoles.keys():
+		if Option_escoles != null:
+			Option_escoles.add_item(escoles)
+
+	
 
 #mini animació del moviment del grup
 func mover_part_grupo(grupo_final: Array[Participant], participante : Participant):

@@ -34,7 +34,6 @@ func _on_epezar_torneo_pressed():
 			global.grupo_Participantes[n-1].eliminar_botones()
 			global.grupo_Participantes[n-1].grupo =n
 			n= n+1
-		
 		global.jueces_selecionados.emit(global.grupo_Participantes)
 		Network_Handler.close_broadcaster()
 		global.acaba_fase.emit(_jueces, sig_fase)

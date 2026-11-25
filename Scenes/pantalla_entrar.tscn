@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://cmdslou1y8v4w" path="res://Scenes/Grupo_seleccion.gd" id="1_omh6i"]
 [ext_resource type="StyleBox" uid="uid://dd8ndiiacj3eb" path="res://Scenes/Focus_casillas.tres" id="2_oqxb0"]
 
-[node name="Pantalla_entrar" type="CanvasLayer" unique_id=1574884138]
+[node name="Pantalla_entrar" type="CanvasLayer" unique_id=1574884138 node_paths=PackedStringArray("Option_escoles")]
 script = ExtResource("1_omh6i")
+Option_escoles = NodePath("HBoxContainer/OptionButton")
 
 [node name="ParticipantesPar" type="VBoxContainer" parent="." unique_id=1018051023 groups=["Participantes"]]
 offset_top = 30.0
@@ -45,6 +46,9 @@ offset_right = 137.0
 offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer" unique_id=480849815]
+layout_mode = 2
 
 [node name="NomParticipant" type="LineEdit" parent="HBoxContainer" unique_id=1155214959]
 custom_minimum_size = Vector2(200, 35)

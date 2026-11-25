@@ -9,7 +9,7 @@ class_name Participant
 var grupo :int = 0
 var orden_comabte: int =0
 var es_juez : bool = false
-@export var escola: String = global.escoles[0]
+#@export var escola: String = global.escoles[0]
 
 @export var puntos_vicotria: int
 @export var puntos_contra: int

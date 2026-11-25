@@ -146,6 +146,7 @@ scale = Vector2(1e-05, 1e-05)
 wait_time = 5.0
 
 [node name="ButtonTest" type="Button" parent="." unique_id=1676806346]
+visible = false
 offset_left = 93.0
 offset_top = 823.0
 offset_right = 147.0

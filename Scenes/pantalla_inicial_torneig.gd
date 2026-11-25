@@ -4,6 +4,7 @@ var integrantes : Array[Participant]=[]
 
 var participant = preload("res://Scenes/participant.tscn")
 @export var nom_participant: LineEdit 
+@export var button_escola: OptionButton
 @export var so_participant :AudioStream
 @export var grup_participantesPar: VBoxContainer
 @export var grup_participantesImpar: VBoxContainer
@@ -29,18 +30,23 @@ func _ready():
 	global.acaba_fase.connect(_pasar_fase)
 	global.borrar_participante.connect(_borrar_jugador)
 	global.crear_participante.connect(nuevo_participante)
+	for escoles in global.escoles.keys():
+		if button_escola != null:
+			button_escola.add_item(escoles)
 
 #crear nou participant
 func _on_button_pressed():
 	if nom_participant.text != "":
 		nuevo_participante(nom_participant.text)
 	nom_participant.text = ""
+	button_escola.select(0)
 	
 #modificar un nom de participant
-func _on_nom_participant_text_submitted(new_text):
+func _on_nom_participant_text_submitted(new_text, ):
 	if nom_participant.text != "":
 		nuevo_participante(nom_participant.text)
 	nom_participant.text = ""
+	button_escola.select(0)
 
 func _input(event):
 	if Input.is_action_just_released("ui_cancel"):
@@ -50,10 +56,10 @@ func _input(event):
 			$Menu.visible = false
 #anar a la pantalla de grup. S'asignaran de manera aletaoria a quin grup anira cada participant abans de fer apareixer el següent menu
 func _on_button_pass_pressed():
-	if global.grupo_Participantes.size() >= global.get_jueces()*2:
-		crear_grupo()
-		eleccion_grupo.mostrar_listado()
-		global.acaba_fase.emit(pantalla_entrar_part,eleccion_grupo)
+	#if global.grupo_Participantes.size() >= global.get_jueces()*2:
+	crear_grupo()
+	eleccion_grupo.mostrar_listado()
+	global.acaba_fase.emit(pantalla_entrar_part,eleccion_grupo)
 
 	
 #crear nou participant i fer que aparega en un dels grups
@@ -62,8 +68,13 @@ func nuevo_participante(Nombre : String):
 		var participant_pre = participant.instantiate() as Participant
 		participant_pre.actualizar_nombre_grupo(Nombre,str(integrantes.size()+1))
 		integrantes.append(participant_pre)
+		if button_escola.get_item_text(button_escola.selected)!= null:
+			global.escoles.get( button_escola.get_item_text(button_escola.selected)).append(participant_pre)
+		#else:
+			#global.escoles["Barcelona"].append(participant_pre)
+			
 		global.grupo_Participantes.append(participant_pre)
-
+		
 		if integrantes.size()%2:
 			grup_participantesPar.add_child(participant_pre) 
 		else:
@@ -81,39 +92,39 @@ func nuevo_participante(Nombre : String):
 #asignar a cada participant no juez un grup
 func crear_grupo():
 	var numero_grupo = 1
-	var grupo_participantes =global.grupo_Participantes
-	
-	var grupo_final:Array[Participant] =[]
-	var grupo_descarte:Array[Participant] =[]
+	var index_aleatorio: int
+	var participante_nuevo:Participant
+	var temp:Array[Participant]
 	#loop per cada escola
-	for escola in global.escoles:
+	for escola in global.escoles.values():
 		#per cada participant farem les següents comprovacions:
-		for n in grupo_participantes.size():
+		var limite_grupo: int = escola.size() -1
+		for n in escola.size():
 			#numero grup el posem a 1 si ja superem els jutges que seran el numero de grups
 			if numero_grupo > global.get_jueces():
 				numero_grupo = 1
 			#elegir un participant aleatorioament
-			var participante_nuevo = grupo_participantes.pick_random() as Participant
+			index_aleatorio = randi_range( 0 , limite_grupo )
+			participante_nuevo = escola[index_aleatorio]
+			
 			#soles actuarem en els pàrticipants l'escola que estem en el loop, 
 			#en cas que no passarem el participant al descarte
-			if participante_nuevo.escola == escola:
-				#si no es judge li donarem grup
-				if participante_nuevo.es_juez ==false:
-					#grupo_participantes.erase(participante_nuevo)
-					participante_nuevo.grupo = numero_grupo 
-					grupo_final.append(participante_nuevo)
-					numero_grupo = numero_grupo+1
-				else:
-					grupo_final.append(participante_nuevo)
-			else:
-				grupo_descarte.append(participante_nuevo)
-					
-			grupo_participantes.erase(participante_nuevo)
-		
-		grupo_participantes = grupo_descarte.duplicate()
-		grupo_descarte.clear()
-	global.grupo_Participantes = grupo_final
+			#if participante_nuevo.escola == escola:
+				##si no es judge li donarem grup
+			if participante_nuevo.es_juez ==false:
+				participante_nuevo.grupo = numero_grupo 
+				
+			temp.append(participante_nuevo)
+			
+			numero_grupo = numero_grupo+1
 
+			
+			var temp_back = escola[limite_grupo]
+			escola[limite_grupo] = participante_nuevo
+			escola[index_aleatorio]= temp_back
+			
+			limite_grupo -=1
+	global.grupo_Participantes = temp
 
 
 

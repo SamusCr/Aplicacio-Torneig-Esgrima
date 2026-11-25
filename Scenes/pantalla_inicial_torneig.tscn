@@ -18,7 +18,7 @@ class_name Bus_Signal
 #signal jueces_selecionados(Jueces : Array[String])
 "
 
-[node name="PantallaInicialTorneig" type="Control" unique_id=1194163852 node_paths=PackedStringArray("nom_participant", "grup_participantesPar", "grup_participantesImpar", "eleccion_grupo", "pantalla_entrar_part", "titulo_label")]
+[node name="PantallaInicialTorneig" type="Control" unique_id=1194163852 node_paths=PackedStringArray("nom_participant", "button_escola", "grup_participantesPar", "grup_participantesImpar", "eleccion_grupo", "pantalla_entrar_part", "titulo_label")]
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
 anchors_preset = 15
@@ -28,6 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2ufln")
 nom_participant = NodePath("Pantalla_entrar/HBoxContainer/NomParticipant")
+button_escola = NodePath("Pantalla_entrar/HBoxContainer/OptionButton")
 so_participant = ExtResource("2_a3hrk")
 grup_participantesPar = NodePath("Pantalla_entrar/ParticipantesPar")
 grup_participantesImpar = NodePath("Pantalla_entrar/ParticipantesImpar")
