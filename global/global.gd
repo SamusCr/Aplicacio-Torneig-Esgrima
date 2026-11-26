@@ -50,6 +50,8 @@ func get_jueces() -> int:
 
 func reset_participantes():
 	grupo_Participantes.clear()
+	for n in escoles.values():
+		n.clear()
 
 #funcio passada a global
 #func _pasar_fase(Actual_Fase: CanvasLayer , Next_fase :CanvasLayer ):

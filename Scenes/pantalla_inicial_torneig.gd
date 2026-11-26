@@ -39,14 +39,14 @@ func _on_button_pressed():
 	if nom_participant.text != "":
 		nuevo_participante(nom_participant.text)
 	nom_participant.text = ""
-	button_escola.select(0)
+
 	
 #modificar un nom de participant
 func _on_nom_participant_text_submitted(new_text, ):
 	if nom_participant.text != "":
 		nuevo_participante(nom_participant.text)
 	nom_participant.text = ""
-	button_escola.select(0)
+
 
 func _input(event):
 	if Input.is_action_just_released("ui_cancel"):
@@ -68,6 +68,7 @@ func nuevo_participante(Nombre : String):
 		var participant_pre = participant.instantiate() as Participant
 		participant_pre.actualizar_nombre_grupo(Nombre,str(integrantes.size()+1))
 		integrantes.append(participant_pre)
+
 		if button_escola.get_item_text(button_escola.selected)!= null:
 			global.escoles.get( button_escola.get_item_text(button_escola.selected)).append(participant_pre)
 		#else:
@@ -99,31 +100,31 @@ func crear_grupo():
 	for escola in global.escoles.values():
 		#per cada participant farem les següents comprovacions:
 		var limite_grupo: int = escola.size() -1
+		
 		for n in escola.size():
 			#numero grup el posem a 1 si ja superem els jutges que seran el numero de grups
 			if numero_grupo > global.get_jueces():
 				numero_grupo = 1
 			#elegir un participant aleatorioament
+			
 			index_aleatorio = randi_range( 0 , limite_grupo )
 			participante_nuevo = escola[index_aleatorio]
-			
 			#soles actuarem en els pàrticipants l'escola que estem en el loop, 
 			#en cas que no passarem el participant al descarte
 			#if participante_nuevo.escola == escola:
-				##si no es judge li donarem grup
+			#si no es judge li donarem grup
 			if participante_nuevo.es_juez ==false:
 				participante_nuevo.grupo = numero_grupo 
+				numero_grupo = numero_grupo+1
 				
 			temp.append(participante_nuevo)
-			
-			numero_grupo = numero_grupo+1
 
-			
+			#s'ha de perque soles ho he fet perque no podia 
 			var temp_back = escola[limite_grupo]
 			escola[limite_grupo] = participante_nuevo
 			escola[index_aleatorio]= temp_back
-			
 			limite_grupo -=1
+			
 	global.grupo_Participantes = temp
 
 
