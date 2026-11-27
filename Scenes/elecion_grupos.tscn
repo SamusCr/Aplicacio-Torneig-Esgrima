@@ -21,32 +21,32 @@ visible = false
 offset_left = 1513.0
 offset_top = 308.0
 offset_right = 1753.0
-offset_bottom = 788.0
+offset_bottom = 862.0
 
 [node name="Grupo_3" parent="4 grupos" unique_id=1918539701 instance=ExtResource("2_xwejk")]
 offset_left = 1207.0
 offset_top = 308.0
 offset_right = 1447.0
-offset_bottom = 788.0
+offset_bottom = 862.0
 
 [node name="Grupo_2" parent="4 grupos" unique_id=1428191857 instance=ExtResource("2_xwejk")]
 offset_left = 897.0
 offset_top = 308.0
 offset_right = 1137.0
-offset_bottom = 788.0
+offset_bottom = 862.0
 
 [node name="Grupo_1" parent="4 grupos" unique_id=782592279 instance=ExtResource("2_xwejk")]
 offset_left = 587.0
 offset_top = 308.0
 offset_right = 827.0
-offset_bottom = 788.0
+offset_bottom = 862.0
 
 [node name="ButtonEmpezar" type="Button" parent="4 grupos" unique_id=1291786945]
 visible = false
-offset_left = 1081.0
-offset_top = 871.0
-offset_right = 1252.0
-offset_bottom = 902.0
+offset_left = 1109.0
+offset_top = 933.0
+offset_right = 1280.0
+offset_bottom = 964.0
 text = "EMPEZAR COMBATES"
 
 [node name="ButtonGrupos" type="Button" parent="4 grupos" unique_id=409735621]
@@ -64,13 +64,13 @@ visible = false
 offset_left = 1287.0
 offset_top = 416.0
 offset_right = 1527.0
-offset_bottom = 896.0
+offset_bottom = 970.0
 
 [node name="Grupo_1" parent="2 grupos2" unique_id=310788543 instance=ExtResource("2_xwejk")]
 offset_left = 668.0
 offset_top = 416.0
 offset_right = 908.0
-offset_bottom = 896.0
+offset_bottom = 970.0
 
 [node name="ButtonEmpezar" type="Button" parent="2 grupos2" unique_id=1537855405]
 visible = false
@@ -92,6 +92,7 @@ offset_left = 26.0
 offset_top = 68.0
 offset_right = 66.0
 offset_bottom = 108.0
+scale = Vector2(0.75, 0.75)
 
 [node name="Tabla_Par" type="VBoxContainer" parent="HBoxContainer" unique_id=329077217]
 layout_mode = 2

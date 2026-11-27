@@ -80,15 +80,52 @@ sig_fase = NodePath("../Pantalla_entrar")
 [node name="Pantalla_entrar" parent="." unique_id=789166324 instance=ExtResource("5_hboys")]
 visible = false
 
+[node name="ParticipantesPar" parent="Pantalla_entrar" index="0" unique_id=1018051023]
+offset_top = 42.0
+offset_bottom = 42.0
+scale = Vector2(0.85, 0.85)
+
+[node name="ParticipantesImpar" parent="Pantalla_entrar" index="1" unique_id=230505814]
+offset_left = 36.999756
+offset_top = 42.0
+offset_right = 36.999756
+offset_bottom = 42.0
+scale = Vector2(0.85, 0.85)
+
 [node name="eleccion_grupos" parent="." unique_id=1493748948 node_paths=PackedStringArray("next_fase") instance=ExtResource("5_g0wf2")]
 next_fase = NodePath("../Pantalla_torneig")
+
+[node name="Grupo_2" parent="eleccion_grupos/2 grupos2" parent_id_path=PackedInt32Array(1493748948, 472258733) index="0" unique_id=437447432]
+offset_left = 1224.0
+offset_top = 304.0
+offset_right = 1464.0
+offset_bottom = 858.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Grupo_1" parent="eleccion_grupos/2 grupos2" parent_id_path=PackedInt32Array(1493748948, 472258733) index="1" unique_id=310788543]
+offset_left = 605.0
+offset_top = 304.0
+offset_right = 845.0
+offset_bottom = 858.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonEmpezar" parent="eleccion_grupos/2 grupos2" parent_id_path=PackedInt32Array(1493748948, 472258733) index="2" unique_id=1537855405]
+offset_left = 944.0
+offset_top = 540.0
+offset_right = 1115.0
+offset_bottom = 571.0
+
+[node name="ButtonGrupos" parent="eleccion_grupos/2 grupos2" parent_id_path=PackedInt32Array(1493748948, 472258733) index="3" unique_id=231114233]
+offset_left = 959.0
+offset_top = 536.0
+offset_right = 1078.0
+offset_bottom = 567.0
 
 [node name="Pantalla_torneig" parent="." unique_id=1454414497 node_paths=PackedStringArray("fase_final") instance=ExtResource("5_xq1mj")]
 visible = false
 fase_final = NodePath("../Finals")
 
 [node name="CenterContainer" parent="Pantalla_torneig" index="1" unique_id=1913930537]
-visible = true
 offset_left = -14.8
 offset_right = -13.6001
 

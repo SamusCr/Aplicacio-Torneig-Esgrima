@@ -4,7 +4,7 @@
 
 [node name="Grupo" type="ReferenceRect" unique_id=286067015 groups=["grupo"]]
 offset_right = 240.0
-offset_bottom = 494.0
+offset_bottom = 620.0
 border_color = Color(0.458824, 0.458824, 0.458824, 1)
 border_width = 6.0
 editor_only = false
@@ -31,11 +31,14 @@ grow_vertical = 2
 theme_override_constants/separation = 1
 
 [node name="Juez" type="Label" parent="." unique_id=691653450]
-layout_mode = 0
-offset_left = -58.0
-offset_top = 317.0
-offset_right = 182.0
-offset_bottom = 374.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.24200001
+anchor_bottom = 1.0
+offset_left = 0.07810211
+offset_top = 619.9981
+offset_right = 561.9966
+offset_bottom = 56.998108
 rotation = -1.57079
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "JUEZ"

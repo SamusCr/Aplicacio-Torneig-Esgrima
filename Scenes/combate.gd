@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 class_name Combate
 
 @export var contricante1: Button

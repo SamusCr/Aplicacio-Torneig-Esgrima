@@ -30,6 +30,7 @@ func _ready():
 		Canvas_jueces.append($"2 grupos2/Grupo_1")
 		Canvas_jueces.append($"2 grupos2/Grupo_2")
 
+	
 		
 		
 

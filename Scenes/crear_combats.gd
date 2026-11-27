@@ -97,7 +97,7 @@ func _on_button_pressed():
 #boto per mostrar grupo 1
 func _on_grupo_1_pressed():
 	$Timer.stop()
-	$CenterContainer.scale = Vector2(1,1)
+	$CenterContainer.scale = Vector2(0.75,0.75)
 	var tween2 = create_tween()
 	tween2.tween_property(anim, "scale", Vector2(0,0),1)
 	for n in global.grupos_tablas:
@@ -109,7 +109,7 @@ func _on_grupo_1_pressed():
 #boto per mostrar grupo 2
 func _on_grupo_2_pressed():
 	$Timer.stop()
-	$CenterContainer.scale = Vector2(1,1)
+	$CenterContainer.scale = Vector2(0.75,0.75)
 	var tween2 = create_tween()
 	tween2.tween_property(anim, "scale", Vector2(0,0),1)
 	for n in global.grupos_tablas:
@@ -119,7 +119,7 @@ func _on_grupo_2_pressed():
 #boto per mostrar grupo 3
 func _on_grupo_3_pressed():
 	$Timer.stop()
-	$CenterContainer.scale = Vector2(1,1)
+	$CenterContainer.scale = Vector2(0.75,0.75)
 	var tween2 = create_tween()
 	tween2.tween_property(anim, "scale", Vector2(0,0),1)
 	for n in global.grupos_tablas:
@@ -129,7 +129,7 @@ func _on_grupo_3_pressed():
 #boto per mostrar grupo 4
 func _on_grupo_4_pressed():
 	$Timer.stop()
-	$CenterContainer.scale = Vector2(1,1)
+	$CenterContainer.scale = Vector2(0.75,0.75)
 	var tween2 = create_tween()
 	tween2.tween_property(anim, "scale", Vector2(0,0),1)
 	for n in global.grupos_tablas:
@@ -152,16 +152,16 @@ func _on_todos_pressed():
 	if global.grupo_Participantes.size() > 52:
 			$CenterContainer.scale = Vector2(0.40,0.40)
 	var tween2 = create_tween()
-	tween2.tween_property(anim, "scale", Vector2(0,0),1)
+	tween2.tween_property(anim, "scale", Vector2(0,0),0.75)
 	for n in jueces.get_children():
 		n.show()
 
 #boto per a que vagin apareguent tots els grups 
 func anim_pamtalla():
 	var tween = create_tween()
-	tween.tween_property(anim, "scale", Vector2(1,1),1)
+	tween.tween_property(anim, "scale", Vector2(0.75,0.75),1)
 	await tween.finished
-	$CenterContainer.scale = Vector2(1,1)
+	$CenterContainer.scale = Vector2(0.75,0.75)
 	if num ==global.num_jueces+1:
 		num = 1
 	if num == 1:

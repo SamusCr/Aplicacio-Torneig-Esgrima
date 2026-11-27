@@ -110,7 +110,7 @@ offset_bottom = 57.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
-text = "Número de jueces (max 10 participantes por cada juez)"
+text = "Número de jueces (max 14 participantes por cada juez)"
 
 [node name="Label" type="Label" parent="." unique_id=1938433792]
 layout_mode = 1

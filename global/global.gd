@@ -53,6 +53,7 @@ func reset_participantes():
 	for n in escoles.values():
 		n.clear()
 
+
 #funcio passada a global
 #func _pasar_fase(Actual_Fase: CanvasLayer , Next_fase :CanvasLayer ):
 	#Actual_Fase.hide()

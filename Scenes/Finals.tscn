@@ -5,27 +5,35 @@
 
 [node name="Control" type="CanvasLayer" unique_id=1336901461 node_paths=PackedStringArray("quart", "semi", "timer")]
 script = ExtResource("1_i0rgm")
-quart = [NodePath("Quart/Combate2"), NodePath("Quart/Combate3"), NodePath("Quart/Combate4"), NodePath("Quart/Combate")]
-semi = [NodePath("Semifinals/Semifinal2"), NodePath("Semifinals/Semifinal1")]
+quart = [NodePath("Quart/Combate"), NodePath("Quart/Combate2"), NodePath("Quart/Combate3"), NodePath("Quart/Combate4")]
+semi = [NodePath("Semifinals/Semifinal1"), NodePath("Semifinals/Semifinal2")]
 timer = NodePath("Timer")
 
 [node name="Quart" type="CanvasLayer" parent="." unique_id=1960864651]
 visible = false
 
 [node name="Combate" parent="Quart" unique_id=1243200272 instance=ExtResource("1_vpqaj")]
-position = Vector2(681, 443)
+offset_left = 681.0
+offset_right = 681.0
 scale = Vector2(1.2, 1.2)
 
 [node name="Combate2" parent="Quart" unique_id=1712096237 instance=ExtResource("1_vpqaj")]
-position = Vector2(1453, 443)
+offset_left = 1453.0
+offset_right = 1453.0
 scale = Vector2(1.2, 1.2)
 
 [node name="Combate3" parent="Quart" unique_id=808187537 instance=ExtResource("1_vpqaj")]
-position = Vector2(701, 716)
+offset_left = 701.0
+offset_top = 716.0
+offset_right = 701.0
+offset_bottom = 716.0
 scale = Vector2(1.2, 1.2)
 
 [node name="Combate4" parent="Quart" unique_id=375728984 instance=ExtResource("1_vpqaj")]
-position = Vector2(1453, 716)
+offset_left = 1453.0
+offset_top = 716.0
+offset_right = 1453.0
+offset_bottom = 716.0
 scale = Vector2(1.2, 1.2)
 
 [node name="Button_semifinales" type="Button" parent="Quart" unique_id=587999697]
@@ -48,11 +56,17 @@ metadata/_edit_use_anchors_ = true
 visible = false
 
 [node name="Semifinal1" parent="Semifinals" unique_id=1201550984 instance=ExtResource("1_vpqaj")]
-position = Vector2(801, 580)
+offset_left = 730.0
+offset_top = 580.0
+offset_right = 730.0
+offset_bottom = 580.0
 scale = Vector2(1.2, 1.2)
 
 [node name="Semifinal2" parent="Semifinals" unique_id=1761485145 instance=ExtResource("1_vpqaj")]
-position = Vector2(1334, 580)
+offset_left = 1406.0
+offset_top = 580.0
+offset_right = 1406.0
+offset_bottom = 580.0
 scale = Vector2(1.2, 1.2)
 
 [node name="Button_finales" type="Button" parent="Semifinals" unique_id=1134550542]
@@ -61,9 +75,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 87.0
+offset_left = 69.0
 offset_top = 20.0
-offset_right = 191.0
+offset_right = 173.0
 offset_bottom = 51.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -75,14 +89,17 @@ metadata/_edit_use_anchors_ = true
 visible = false
 
 [node name="Final" parent="Finals" unique_id=237302002 instance=ExtResource("1_vpqaj")]
-position = Vector2(1005, 530)
+offset_left = 1005.0
+offset_top = 530.0
+offset_right = 1005.0
+offset_bottom = 530.0
 scale = Vector2(1.2, 1.2)
 
 [node name="Button" type="Button" parent="Finals" unique_id=1517694618]
-offset_left = 939.0
-offset_top = 647.0
-offset_right = 1088.0
-offset_bottom = 678.0
+offset_left = 916.00006
+offset_top = 645.0
+offset_right = 1065.0
+offset_bottom = 676.0
 scale = Vector2(1.2, 1.2)
 size_flags_horizontal = 4
 size_flags_vertical = 4

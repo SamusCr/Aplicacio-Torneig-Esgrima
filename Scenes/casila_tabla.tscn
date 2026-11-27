@@ -7,11 +7,11 @@
 
 [node name="casila_tabla" type="LineEdit" unique_id=204120566 node_paths=PackedStringArray("sprite")]
 custom_minimum_size = Vector2(70, 60)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1850.0
-offset_bottom = -1020.0
+anchors_preset = -1
+anchor_right = 0.036000002
+anchor_bottom = 0.056
+offset_right = 0.87999725
+offset_bottom = -0.48000336
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/caret_width = 2
@@ -31,8 +31,8 @@ theme_Normal = ExtResource("1_mygbc")
 
 [node name="CasillaDesactivada" type="Sprite2D" parent="." unique_id=628868473]
 visible = false
-position = Vector2(35, 30)
-scale = Vector2(1.4, 1.22449)
+position = Vector2(35, 30.499994)
+scale = Vector2(1.4, 1.2448981)
 texture = ExtResource("2_d007b")
 
 [connection signal="focus_entered" from="." to="." method="_on_focus_entered"]

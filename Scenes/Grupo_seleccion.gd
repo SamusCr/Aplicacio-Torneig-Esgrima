@@ -10,7 +10,7 @@ func _init():
 	for escoles in global.escoles.keys():
 		if Option_escoles != null:
 			Option_escoles.add_item(escoles)
-
+	
 	
 
 #mini animació del moviment del grup

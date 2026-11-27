@@ -57,9 +57,9 @@ func modificar_puntuación(puntuacion):
 
 	if puntuacion == "0" || puntuacion == "1" ||puntuacion == "2" || puntuacion == "3" || puntuacion == "v"  || puntuacion == "V"|| puntuacion == "0"|| puntuacion == "":
 		self.text = puntuacion
-		
 		if puntuacion == "v" || puntuacion == "V":
-
+			casilla_contrincante.text = ""
+			casilla_contrincante.modulate= Color.GRAY
 			modulate= Color.GREEN
 		else:
 			modulate= Color.RED

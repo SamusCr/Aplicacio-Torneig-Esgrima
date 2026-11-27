@@ -13,34 +13,36 @@ border_blend = true
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oaxhs"]
 bg_color = Color(0.788235, 0, 0, 1)
 
-[node name="Combate" type="Node2D" unique_id=205203135 node_paths=PackedStringArray("contricante1", "contricante2")]
-position = Vector2(700, 443)
+[node name="Combate" type="Control" unique_id=2022689332 node_paths=PackedStringArray("contricante1", "contricante2")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 700.0
+offset_top = 443.0
+offset_right = 700.0
+offset_bottom = 443.0
 script = ExtResource("1_koy0u")
 contricante1 = NodePath("Participant3")
 contricante2 = NodePath("Participant4")
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=631490299]
-anchors_preset = 8
-anchor_left = 0.5
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=339572339]
+layout_mode = 1
+anchors_preset = 14
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -19.0
-offset_top = -20.0
-offset_right = 21.0
-offset_bottom = 20.0
+offset_top = -22.0
+offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 25
-text = "Vs"
+alignment = 2
 
 [node name="Participant3" type="Button" parent="." unique_id=458017802]
 visible = false
-offset_left = -163.0
-offset_top = -62.0
-offset_right = 164.0
-offset_bottom = -26.0
+layout_mode = 0
+offset_left = -172.0
+offset_top = -66.0
+offset_right = 155.0
+offset_bottom = -30.0
 theme_override_styles/pressed = SubResource("StyleBoxFlat_0w0al")
 theme_override_styles/focus = SubResource("StyleBoxFlat_jkthy")
 toggle_mode = true
@@ -58,12 +60,33 @@ layout_mode = 0
 offset_right = 327.0
 offset_bottom = 36.0
 
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=502201598]
+visible = false
+layout_mode = 0
+offset_left = -183.0
+offset_top = -81.0
+offset_right = -143.0
+offset_bottom = -41.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=631490299]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = -20.0
+offset_top = -22.0
+offset_right = 20.0
+offset_bottom = 18.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 25
+text = "Vs"
+
 [node name="Participant4" type="Button" parent="." unique_id=1480975237]
 visible = false
-offset_left = -163.0
-offset_top = 19.0
-offset_right = 164.0
-offset_bottom = 55.0
+layout_mode = 0
+offset_left = -172.0
+offset_top = 18.0
+offset_right = 155.0
+offset_bottom = 54.0
 theme_override_styles/pressed = SubResource("StyleBoxFlat_oaxhs")
 toggle_mode = true
 
@@ -80,33 +103,22 @@ layout_mode = 0
 offset_right = 327.0
 offset_bottom = 36.0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=502201598]
-visible = false
-offset_left = -4.0
-offset_top = -82.0
-offset_right = 36.0
-offset_bottom = -42.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-
 [node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1476178595]
 visible = false
-offset_left = -19.0
-offset_top = 56.0
-offset_right = 21.0
-offset_bottom = 96.0
+layout_mode = 0
+offset_left = -39.0
+offset_top = 34.0
+offset_right = 1.0
+offset_bottom = 74.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 visible_characters = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=360947194]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+layout_mode = 0
 offset_left = -20.0
-offset_top = -20.0
+offset_top = 22.0
 offset_right = 20.0
-offset_bottom = 20.0
+offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 2
 

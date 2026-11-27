@@ -64,7 +64,7 @@ func _on_button_pass_pressed():
 	
 #crear nou participant i fer que aparega en un dels grups
 func nuevo_participante(Nombre : String):
-	if Nombre != null &&  global.grupo_Participantes.size()/global.num_jueces < 13:
+	if Nombre != null &&  global.grupo_Participantes.size()/global.num_jueces < 15:
 		var participant_pre = participant.instantiate() as Participant
 		participant_pre.actualizar_nombre_grupo(Nombre,str(integrantes.size()+1))
 		integrantes.append(participant_pre)
@@ -134,8 +134,10 @@ func _borrar_jugador(paticipante_eliminar:Participant):
 	for n in global.grupo_Participantes.size():
 		if global.grupo_Participantes[n-1] == paticipante_eliminar:
 			global.grupo_Participantes.erase(paticipante_eliminar)
-			
-			
+	for n in global.escoles.values():
+		for par in n.size():
+			if n[par-1] == paticipante_eliminar:
+				n.erase(paticipante_eliminar)
 
 #funciona que deuría de mantenir en la pantalla principal
 #aquesta es
